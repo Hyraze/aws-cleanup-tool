@@ -1,10 +1,10 @@
 # AWS Cleanup Tool - Advanced Filtering Guide
 
-## 🎯 **Overview**
+## **Overview**
 
 The AWS Cleanup Tool now includes a comprehensive filtering system that allows you to precisely select which resources to clean up based on various criteria. This prevents accidental deletion of important resources and gives you fine-grained control over the cleanup process.
 
-## 🔧 **Filter Types**
+## **Filter Types**
 
 ### 1. **Tag-Based Filtering**
 
@@ -125,7 +125,7 @@ python aws-cleanup.py ec2 full --max-size-gb 1000
 python aws-cleanup.py ec2 full --min-size-gb 50 --max-size-gb 500
 ```
 
-## 🎯 **Common Use Cases**
+## **Common Use Cases**
 
 ### **1. Clean Up Development Resources**
 ```bash
@@ -181,7 +181,7 @@ python aws-cleanup.py s3 full --include-names "*backup*" "*snapshot*"
 python aws-cleanup.py s3 full --include-names "*backup*" --min-age-days 30
 ```
 
-## 🔧 **Configuration File Filtering**
+## **Configuration File Filtering**
 
 You can also define filters in a configuration file:
 
@@ -221,7 +221,7 @@ Then use it with:
 python aws-cleanup.py ec2 full --config my-config.yaml
 ```
 
-## 🎯 **Filtering Examples by Service**
+## **Filtering Examples by Service**
 
 ### **EC2 Instances**
 ```bash
@@ -271,7 +271,7 @@ python aws-cleanup.py ecs full --include-states stopped
 python aws-cleanup.py ecs full --include-tags Environment=test
 ```
 
-## ⚠️ **Safety Tips**
+## **Safety Tips**
 
 ### **1. Always Use Dry Run First**
 ```bash
@@ -297,7 +297,7 @@ python aws-cleanup.py ec2 full --exclude-tags Protected=true Critical=true
 python aws-cleanup.py ec2 full --include-tags Environment=test --exclude-tags Protected=true --min-age-days 7
 ```
 
-## 🔍 **Debugging Filters**
+## **Debugging Filters**
 
 ### **Enable Verbose Logging**
 ```bash
@@ -311,7 +311,7 @@ The tool will show you:
 - Resources after filtering
 - Which resources were filtered out (in debug mode)
 
-## 📊 **Filter Performance**
+## **Filter Performance**
 
 - **Tag Filters**: Fast, uses AWS API filtering
 - **Name Filters**: Fast, uses pattern matching
@@ -319,7 +319,7 @@ The tool will show you:
 - **State Filters**: Fast, uses AWS API filtering
 - **Size Filters**: Medium speed, requires size calculation
 
-## 🎯 **Best Practices**
+## **Best Practices**
 
 1. **Always test with `--dry-run` first**
 2. **Use specific filters rather than broad ones**

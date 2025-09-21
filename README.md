@@ -164,7 +164,7 @@ python aws-cleanup.py rds single --resource-id my-db --yes
 python aws-cleanup.py s3 full --all-regions --yes
 ```
 
-## 🎯 **Advanced Filtering System**
+## **Advanced Filtering System**
 
 The AWS Cleanup Tool includes a comprehensive filtering system that allows you to precisely select which resources to clean up based on various criteria. This prevents accidental deletion of important resources and gives you fine-grained control over the cleanup process.
 
