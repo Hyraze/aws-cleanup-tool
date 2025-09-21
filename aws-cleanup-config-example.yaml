@@ -1,0 +1,157 @@
+# AWS Cleanup Tool Configuration Example
+# This file demonstrates all available filtering and configuration options
+
+# Default settings
+default_region: us-east-1
+dry_run: false
+skip_confirmations: false
+verbose: false
+max_workers: 5
+retry_attempts: 3
+retry_delay: 1
+
+# Service-specific settings
+services:
+  ec2:
+    enabled: true
+    include_terminated: false
+    include_protected: true
+    
+  ecs:
+    enabled: true
+    include_stopped: true
+    
+  s3:
+    enabled: true
+    force_delete: true
+    include_versioned: true
+    
+  rds:
+    enabled: true
+    include_protected: true
+    skip_final_snapshot: true
+    
+  sagemaker:
+    enabled: true
+    include_stopped: true
+    
+  elb:
+    enabled: true
+    include_in_use: false
+    
+  asg:
+    enabled: true
+    include_in_use: false
+    
+  cloudformation:
+    enabled: true
+    include_protected: true
+
+# Advanced filtering options
+filters:
+  # Tag-based filtering
+  tags:
+    # Include resources with these tags
+    include:
+      - "Environment=production"
+      - "Project=myproject"
+      - "Owner=team-a"
+      - "backup=true"
+    
+    # Exclude resources with these tags
+    exclude:
+      - "Environment=development"
+      - "Project=test"
+      - "Protected=true"
+      - "backup=false"
+  
+  # Name-based filtering (supports wildcards and regex)
+  names:
+    # Include resources matching these patterns
+    include_patterns:
+      - "prod-*"
+      - "myapp-*"
+      - "^production-.*"
+    
+    # Exclude resources matching these patterns
+    exclude_patterns:
+      - "test-*"
+      - "dev-*"
+      - "temp-*"
+      - ".*-backup"
+  
+  # Age-based filtering
+  age:
+    # Only include resources older than 7 days
+    min_age_days: 7
+    # Only include resources newer than 365 days
+    max_age_days: 365
+  
+  # State-based filtering
+  states:
+    # Only include resources in these states
+    include:
+      - "running"
+      - "available"
+      - "active"
+    
+    # Exclude resources in these states
+    exclude:
+      - "stopped"
+      - "terminated"
+      - "deleted"
+  
+  # Size-based filtering (for resources with size)
+  sizes:
+    # Only include resources larger than 10GB
+    min_size_gb: 10
+    # Only include resources smaller than 1000GB
+    max_size_gb: 1000
+  
+  # Custom service-specific filters
+  custom:
+    ec2:
+      # Only include specific instance types
+      instance_types:
+        - "t2.micro"
+        - "t2.small"
+        - "t3.medium"
+    
+    rds:
+      # Only include specific database engines
+      engines:
+        - "mysql"
+        - "postgres"
+        - "mariadb"
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  file: null  # Set to a file path to log to file
+
+# Example usage scenarios:
+
+# 1. Clean up only production resources older than 30 days:
+# python aws-cleanup.py ec2 full --include-tags Environment=production --min-age-days 30
+
+# 2. Clean up test resources but exclude protected ones:
+# python aws-cleanup.py ec2 full --include-names test-* --exclude-tags Protected=true
+
+# 3. Clean up only stopped instances:
+# python aws-cleanup.py ec2 full --include-states stopped
+
+# 4. Clean up resources with specific tags:
+# python aws-cleanup.py s3 full --include-tags Project=myproject Owner=team-a
+
+# 5. Clean up everything except production:
+# python aws-cleanup.py ec2 full --exclude-tags Environment=production
+
+# 6. Clean up resources matching name patterns:
+# python aws-cleanup.py ec2 full --include-names "prod-*" "myapp-*"
+
+# 7. Clean up old resources (older than 90 days):
+# python aws-cleanup.py rds full --min-age-days 90
+
+# 8. Clean up large volumes (bigger than 100GB):
+# python aws-cleanup.py ec2 full --min-size-gb 100
