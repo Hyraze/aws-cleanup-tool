@@ -1,4 +1,4 @@
-# AWS Resource Cleanup Tool
+# AWS Cleanup Tool
 
 <div align="center">
 

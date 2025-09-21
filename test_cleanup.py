@@ -44,7 +44,7 @@ def test_help():
             sys.executable, 'aws-cleanup.py', '--help'
         ], capture_output=True, text=True, timeout=10)
         
-        if result.returncode == 0 and 'AWS Resource Cleanup Tool' in result.stdout:
+        if result.returncode == 0 and 'AWS Cleanup Tool' in result.stdout:
             print("✓ Help command works correctly")
             return True
         else:

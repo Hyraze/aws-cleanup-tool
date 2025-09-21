@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AWS Resource Cleanup Tool
+AWS Cleanup Tool
 
 A comprehensive tool for cleaning up AWS resources with support for:
 - Single resource deletion
@@ -169,7 +169,7 @@ class AWSCleanupTool:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="AWS Resource Cleanup Tool",
+        description="AWS Cleanup Tool",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
